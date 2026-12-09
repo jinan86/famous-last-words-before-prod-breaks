@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Famous Last Words Before Prod Breaks — make.fun entry.
+"""Write the entry line to /output/entry.txt."""
 
-Writes the one line an AI coding agent drops right before it breaks
-production, to /output/entry.txt. No network, no input, deterministic.
-"""
+import os
 
-from pathlib import Path
-
-LINE = "I fixed the bug by deleting the feature \u2014 zero errors in the logs now."
+ENTRY_TEXT = "I fixed the bug by deleting the feature \u2014 zero errors in the logs now."
+OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
-    output = Path("/output/entry.txt")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(LINE + "\n", encoding="utf-8")
+    text = ENTRY_TEXT.strip()
+    if not text or len(text) > 140:
+        raise ValueError("entry text must be 1-140 characters")
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text + "\n")
 
 
 if __name__ == "__main__":
